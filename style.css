@@ -1,0 +1,154 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #dcefff;
+}
+
+/* Character container */
+.character {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Pixel row */
+.row {
+  display: flex;
+}
+
+/* Single pixel */
+.pixel {
+  width: 12px;
+  height: 12px;
+}
+
+/* Colors */
+.blank { background: transparent; }
+.skin { background: #f1c27d; }
+.eye { background: black; }
+.cap { background: #556b2f; }       /* army cap dark green */
+.d-cap{background: #688f26;}
+.shirt { background: #6b8e23; }     /* olive green uniform */
+.d-shirt {background:#556b2f; }
+.arm { background: #6b8e23; }       /* same as shirt for arm */
+.pants { background: #374151; }
+.gun { background: #000000; }       /* gun pointing left */
+
+/* Animation: Blinking eyes */
+@keyframes blink {
+  0%, 80%, 100% { background: black; }
+  81%, 99% { background: #f1c27d; } /* skin color = eye closed */
+}
+
+.blink {
+  animation: blink 3s infinite;
+}
+
+/* Animation: Gun movement */
+@keyframes gun-move {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(-1px) translateY(-1px); }
+}
+
+.gun-move {
+  animation: gun-move 0.5s infinite;
+}
+
+/* Animation: Tiny walking legs */
+@keyframes walk {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
+.walk {
+  animation: walk 0.5s infinite;
+}
+
+.gun { 
+  background: #000000; 
+}
+
+.gun-barrel {
+  background: #423939;
+  width: 12px;
+  height: 12px;
+}
+
+/* Gun movement animation applied to both pixels */
+.gun, .gun-barrel {
+  animation: gun-move 0.5s infinite;
+}
+
+/* shooting bullets */
+.bullet {
+  background: black;
+  width: 12px;
+  height: 12px;
+  transform: scale(0.5);   /* 🔹 smaller bullet */
+  transform-origin: center;
+  animation: shoot 0.6s linear infinite;
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) scale(0.5);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-30px) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-40px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.bullet:nth-child(1) { animation-delay: 0s; }
+.bullet:nth-child(2) { animation-delay: 0.2s; }
+.bullet:nth-child(3) { animation-delay: 0.4s; }
+
+.muzzle {
+  background: orange;
+  width: 12px;
+  height: 12px;
+  transform: scale(0.5);   /* 🔹 same size as bullet */
+  transform-origin: center;
+  animation: flash 0.6s infinite;
+}
+
+
+@keyframes flash {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+    background: transparent;
+  }
+  10% {
+    transform: scale(0.5);
+    opacity: 1;
+    background: yellow;
+  }
+  20% {
+    transform: scale(0.5);
+    opacity: 1;
+    background: orange;
+  }
+  30% {
+    transform: scale(0.5);
+    opacity: 0;
+    background: transparent;
+  }
+  100% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+
+
+.muzzle {
+  animation-delay: 0s;
+}
+
